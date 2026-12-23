@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portofolio Usman</title>
+  <style>
+    body { font-family: sans-serif; margin: 0; line-height: 1.5; background: #fff; color: #222; }
+    body.dark { background: #1e1e1e; color: #eee; }
+
+    header { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; border-bottom: 1px solid #ccc; }
+    nav a { margin-right: 12px; color: inherit; text-decoration: none; }
+    #menuBtn { display: none; }
+
+    main { max-width: 800px; margin: auto; padding: 20px; }
+    section { margin-bottom: 35px; }
+    img { width: 150px; height: 150px; object-fit: cover; border-radius: 50%; background: #ddd; display: block; margin-bottom: 8px; }
+
+    .box { border: 1px solid #ccc; padding: 12px; margin-top: 10px; border-radius: 6px; }
+    input, textarea, button { display: block; width: 100%; max-width: 400px; margin-top: 8px; padding: 8px; box-sizing: border-box; }
+    button { width: auto; cursor: pointer; }
+    footer { text-align: center; padding: 15px; border-top: 1px solid #ccc; font-size: 14px; }
+
+    @media (max-width: 600px) {
+      #menuBtn { display: block; }
+      nav { display: none; position: absolute; top: 55px; right: 20px; background: inherit; border: 1px solid #ccc; padding: 10px; }
+      nav.show { display: flex; flex-direction: column; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Header & Navigasi -->
+  <header>
+    <strong>Usman.dev</strong>
+    <button id="menuBtn" type="button">Menu</button>
+    <nav id="nav">
+      <a href="#keahlian">Keahlian</a>
+      <a href="#proyek">Proyek</a>
+      <a href="#kontak">Kontak</a>
+      <button id="darkBtn" type="button">Mode Gelap</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 2. Hero Section -->
+    <section>
+      <h1>Halo, Saya Usman</h1>
+      <p>Mahasiswa Informatika UTY yang membuat aplikasi web, Python, dan game.</p>
+      <img id="foto" src="foto.jpg" alt="Foto Profil Usman">
+      <input type="file" id="inputFoto" accept="image/*">
+      <a href="#kontak"><button type="button">Hubungi Saya</button></a>
+    </section>
+
+    <!-- 3. Keunggulan / Keahlian -->
+    <section id="keahlian">
+      <h2>Keahlian</h2>
+      <div class="box">Web Development (HTML, CSS, JS, PHP & MySQL)</div>
+      <div class="box">Python & Database (Tkinter, SQLite, Supabase)</div>
+      <div class="box">Scripting Lua (Roblox Studio)</div>
+    </section>
+
+    <!-- 4. Social Proof / Portofolio -->
+    <section id="proyek">
+      <h2>Proyek</h2>
+      <div class="box"><strong>Inventaris Barang</strong> – Web stok barang dengan PHP & MySQL.</div>
+      <div class="box"><strong>Bank Sampah</strong> – Aplikasi desktop Python Tkinter & Supabase.</div>
+      <div class="box"><strong>Petshop Usman</strong> – Manajemen produk dengan Python & SQLite.</div>
+    </section>
+
+    <!-- 5. Form CTA -->
+    <section id="kontak">
+      <h2>Kontak</h2>
+      <form id="form">
+        <input type="text" id="nama" placeholder="Nama">
+        <input type="email" id="email" placeholder="Email">
+        <textarea id="pesan" rows="3" placeholder="Pesan"></textarea>
+        <button type="submit">Kirim</button>
+        <p id="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <!-- 6. Footer -->
+  <footer>
+    <p>&copy; 2026 Usman | <a href="https://github.com/">GitHub</a></p>
+  </footer>
+
+  <script>
+    // 1. Menu Mobile
+    document.getElementById('menuBtn').onclick = () => {
+      document.getElementById('nav').classList.toggle('show');
+    };
+
+    // 2. Dark Mode
+    document.getElementById('darkBtn').onclick = () => {
+      document.body.classList.toggle('dark');
+    };
+
+    // 3. Validasi Form
+    document.getElementById('form').onsubmit = (e) => {
+      e.preventDefault();
+      const nama = document.getElementById('nama').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const pesan = document.getElementById('pesan').value.trim();
+      const status = document.getElementById('status');
+
+      if (!nama || !email.includes('@') || !pesan) {
+        status.textContent = 'Isi semua kolom dengan benar!';
+        status.style.color = 'red';
+      } else {
+        status.textContent = `Terima kasih, ${nama}! Pesan terkirim.`;
+        status.style.color = 'green';
+        e.target.reset();
+      }
+    };
+
+    // Preview Input Foto
+    document.getElementById('inputFoto').onchange = (e) => {
+      if (e.target.files[0]) {
+        document.getElementById('foto').src = URL.createObjectURL(e.target.files[0]);
+      }
+    };
+  </script>
+</body>
+</html>
