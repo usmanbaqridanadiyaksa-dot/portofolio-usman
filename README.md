@@ -14,7 +14,7 @@ https://usmanbaqridanadiyaksa-dot.github.io/portofolio-usman/
 - `index.html` — Kode utama website (HTML, CSS, dan JavaScript).
 - `anime.jpg` — Foto profil dan favicon tab browser.
 - `screenshot-desktop.png` — Tangkapan layar tampilan desktop.
-- `screenshot-mobile.png` — Tangkapan layar tampilan mobile.
+- `screenshot-mobile.jpeg` — Tangkapan layar tampilan mobile.
 
 ## Cara Menjalankan
 Buka link Live Demo di atas, atau buka file `index.html` langsung di browser.
