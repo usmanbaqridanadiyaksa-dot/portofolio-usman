@@ -1,6 +1,6 @@
 # Portofolio Usman
 
-Website portofolio pribadi **Usman Baqri Danadiyaksa** yang dibuat menggunakan satu file HTML, CSS, dan JavaScript.
+Website portofolio saya **Usman Baqri Danadiyaksa** yang saya buat menggunakan satu file HTML, CSS, dan JavaScript.
 
 ## Live Demo
 https://usmanbaqridanadiyaksa-dot.github.io/portofolio-usman/
@@ -13,6 +13,8 @@ https://usmanbaqridanadiyaksa-dot.github.io/portofolio-usman/
 ## Struktur File
 - `index.html` — Kode utama website (HTML, CSS, dan JavaScript).
 - `anime.jpg` — Foto profil dan favicon tab browser.
+- `screenshot-desktop.png` — Tangkapan layar tampilan desktop.
+- `screenshot-mobile.png` — Tangkapan layar tampilan mobile.
 
 ## Cara Menjalankan
 Buka link Live Demo di atas, atau buka file `index.html` langsung di browser.
