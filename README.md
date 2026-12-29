@@ -1,9 +1,9 @@
 # Portofolio Usman
 
-Website portofolio Saya **Usman Baqri Danadiyaksa** yang saya buat menggunakan satu file gabungan HTML, CSS, dan JavaScript.
+Website portofolio saya **Usman Baqri Danadiyaksa** yang saya buat menggunakan satu file gabungan HTML, CSS, dan JavaScript.
 
 ## Live Demo
-https://usmanbaqridanadiyaksa-dot.github.io/portofolio-usman/
+https://usmanbqr.github.io/portofolio-usman/
 
 ## Fitur Utama
 - **Mode Gelap / Terang:** Tombol pengubah tema merah-hitam (gelap) dan putih-merah (terang).
