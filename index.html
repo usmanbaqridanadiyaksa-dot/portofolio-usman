@@ -571,14 +571,14 @@
       <div class="container hero">
         <div>
           <h1>Halo, saya <span>Usman Baqri Danadiyaksa</span></h1>
-          <p>Berpengalaman di bidang hardware, jaringan, dan pengembangan web—mengutamakan kerapian kerja, ketelitian, dan kerja sama tim</p>
+          <p>Berpengalaman di bidang hardware, jaringan, dan pengembangan web—mengutamakan kerapian kerja, ketelitian, dan kerja sama tim.</p>
           <div class="hero-buttons">
             <a href="#kontak" class="btn btn-primary">Hubungi Saya</a>
             <a href="#portofolio" class="btn btn-outline">Lihat Portofolio</a>
           </div>
         </div>
         <div class="hero-visual">
-          <img src="fotoku.jpeg" alt="FotoPofile">
+          <img src="fotoku.jpeg" alt="Foto profil Usman Baqri Danadiyaksa">
         </div>
       </div>
     </section>
@@ -684,12 +684,15 @@
     </div>
   </footer>
 
-  <script>
+ <script>
+    // saya sengaja kasih beberapa command untuk saya pelajari soalnya saya belum terlalu memahami js
+    // 1. Inisialisasi elemen DOM
     const themeToggle = document.getElementById("themeToggle");
     const hamburgerBtn = document.getElementById("hamburgerBtn");
     const navLinks = document.getElementById("navLinks");
     const contactForm = document.getElementById("contactForm");
 
+    // 2. Daftar domain email yang sering salah ketik (typo)
     const typoDomains = {
       "gmial.com": "gmail.com",
       "gamil.com": "gmail.com",
@@ -702,21 +705,25 @@
       "hotmial.com": "hotmail.com"
     };
 
+    // 3. Fitur Mode Gelap / Terang
     themeToggle.addEventListener("click", () => {
       document.body.classList.toggle("light");
       themeToggle.textContent = document.body.classList.contains("light") ? "Mode Gelap" : "Mode Terang";
     });
 
+    // 4. Fitur Hamburger Menu (buka/tutup menu di layar mobile)
     hamburgerBtn.addEventListener("click", () => {
       navLinks.classList.toggle("open");
     });
 
+    // Menutup hamburger menu otomatis setelah salah satu link diklik
     navLinks.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => {
         navLinks.classList.remove("open");
       });
     });
 
+    // 5. Fitur Validasi Form Kontak & Deteksi Typo
     contactForm.addEventListener("submit", (event) => {
       event.preventDefault();
 
@@ -734,6 +741,7 @@
       const email = emailInput.value.trim();
       const pesan = pesanInput.value.trim();
 
+      // Reset pesan error & sukses sebelum pengecekan ulang
       errorNama.textContent = "";
       errorEmail.textContent = "";
       errorPesan.textContent = "";
@@ -745,6 +753,7 @@
 
       let valid = true;
 
+      // Validasi input Nama
       if (nama.length < 3) {
         errorNama.textContent = "Peringatan: Nama minimal 3 karakter.";
         namaInput.classList.add("input-error");
@@ -755,6 +764,7 @@
         valid = false;
       }
 
+      // Validasi format & typo domain Email
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         errorEmail.textContent = "Peringatan: Format alamat email tidak valid.";
         emailInput.classList.add("input-error");
@@ -768,18 +778,21 @@
         }
       }
 
+      // Validasi panjang Pesan
       if (pesan.length < 10) {
         errorPesan.textContent = "Peringatan: Pesan minimal 10 karakter.";
         pesanInput.classList.add("input-error");
         valid = false;
       }
 
+      // Tampilkan peringatan jika ada input yang salah
       if (!valid) {
         errorBox.textContent = "Terdapat kesalahan input atau typo. Silakan periksa kolom berwarna merah.";
         errorBox.style.display = "block";
         return;
       }
 
+      // Tampilkan notifikasi berhasil dan kosongkan form
       successMsg.style.display = "block";
       contactForm.reset();
     });
